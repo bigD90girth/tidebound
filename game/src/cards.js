@@ -1,4 +1,4 @@
-// The 36 cards of TIDEBOUND: attacks, skills and powers in three
+// The 48 cards of TIDEBOUND: attacks, skills and powers in three
 // rarities. A card may carry a tide tag — "high" cards grow stronger
 // at High tide, "low" cards at Low tide, and "push" cards shove the
 // tide gauge one step forward when played. Effects are plain data;
@@ -94,6 +94,41 @@ export const CARDS = [
     text: '<b>Power:</b> gain <b>4 Block</b> each turn.', fx: { power: 'block' }, up: { power: 'block' }, upCost: 1 },
   { id: 'storm-glass', name: 'Storm Glass', cost: 1, type: 'power', rarity: 'rare', icon: 'glass', tide: 'high',
     text: '<b>Power:</b> attacks deal <b>+3</b> at High tide.', fx: { power: 'highDmg' }, up: { power: 'highDmg' }, upCost: 0 },
+
+  // ---- round-2 additions: deeper tide/Soaked synergies ----
+  { id: 'galvanic-arc', name: 'Galvanic Arc', cost: 1, type: 'attack', rarity: 'uncommon', icon: 'bolt',
+    text: 'Deal <b>3</b> damage to <b>ALL</b>, <b>+2</b> per Soaked on each.',
+    fx: { dmg: 3, aoe: true, perSoaked: 2 }, up: { dmg: 5, perSoaked: 3 } },
+  { id: 'drown-the-light', name: 'Drown the Light', cost: 2, type: 'attack', rarity: 'rare', icon: 'surge', tide: 'high',
+    text: 'Deal <b>10</b> damage. Apply <b>4 Soaked</b>. <b>High tide:</b> draw 1.',
+    fx: { dmg: 10, soaked: 4, highDraw: 1 }, up: { dmg: 14, soaked: 5 } },
+  { id: 'slack-water', name: 'Slack Water', cost: 1, type: 'skill', rarity: 'common', icon: 'calm', tide: 'low',
+    text: 'Gain <b>5 Block</b>. <b>Low tide:</b> gain <b>1 Oil</b>.',
+    fx: { block: 5, lowBlock: 3, lowOil: 1 }, up: { block: 8, lowBlock: 5 } },
+  { id: 'wave-caller', name: 'Wave Caller', cost: 1, type: 'skill', rarity: 'uncommon', icon: 'horn', tide: 'push',
+    text: '<b>Push the tide.</b> Apply <b>2 Soaked</b> to ALL.',
+    fx: { push: 1, soakedAll: 2 }, up: { soakedAll: 3 } },
+  { id: 'barnacle-scraper', name: 'Barnacle Scraper', cost: 1, type: 'attack', rarity: 'common', icon: 'blade',
+    text: 'Deal <b>6</b> damage. Apply <b>3 Barnacled</b>.',
+    fx: { dmg: 6, barnacled: 3 }, up: { dmg: 9, barnacled: 4 } },
+  { id: 'lamp-oil-splash', name: 'Lamp-Oil Splash', cost: 0, type: 'skill', rarity: 'common', icon: 'flame',
+    text: 'Apply <b>3 Lit</b>. Draw <b>1</b>.', fx: { lit: 3, draw: 1 }, up: { lit: 5 } },
+  { id: 'second-bell', name: 'Second Bell', cost: 2, type: 'attack', rarity: 'rare', icon: 'bell', tide: 'push',
+    text: 'Deal <b>8</b> to <b>ALL</b>. <b>Push the tide.</b>',
+    fx: { dmg: 8, aoe: true, push: 1 }, up: { dmg: 11 } },
+  { id: 'tidepool-guard', name: 'Tidepool Guard', cost: 1, type: 'skill', rarity: 'uncommon', icon: 'shield', tide: 'low',
+    text: 'Gain <b>7 Block</b>, heal <b>2</b>. <b>Low: +5</b> Block.',
+    fx: { block: 7, heal: 2, lowBlock: 5 }, up: { block: 10, heal: 3, lowBlock: 7 } },
+  { id: 'harpoon-volley', name: 'Harpoon Volley', cost: 2, type: 'attack', rarity: 'uncommon', icon: 'harpoon',
+    text: 'Deal <b>5</b> damage <b>3 times</b>.', fx: { dmg: 5, hits: 3 }, up: { dmg: 7 } },
+  { id: 'floodgate', name: 'Floodgate', cost: 2, type: 'skill', rarity: 'rare', icon: 'wall', tide: 'high',
+    text: 'Gain <b>12 Block</b>. Apply <b>2 Soaked</b> to ALL.',
+    fx: { block: 12, soakedAll: 2 }, up: { block: 17, soakedAll: 3 } },
+  { id: 'wick-and-wax', name: 'Wick & Wax', cost: 1, type: 'power', rarity: 'uncommon', icon: 'wick',
+    text: '<b>Power:</b> gain <b>4 Block</b> each turn.', fx: { power: 'block' }, up: { power: 'block' }, upCost: 0 },
+  { id: 'storm-surge-rite', name: 'Storm Surge Rite', cost: 3, type: 'attack', rarity: 'rare', icon: 'surge', tide: 'high',
+    text: 'Deal <b>16</b> to <b>ALL</b>. <b>High tide: +8</b>. Exhaust.',
+    fx: { dmg: 16, aoe: true, highDmg: 8, exhaust: true }, up: { dmg: 21, highDmg: 11 } },
 ];
 
 export const CARD_BY_ID = Object.fromEntries(CARDS.map((c) => [c.id, c]));

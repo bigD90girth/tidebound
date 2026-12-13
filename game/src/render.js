@@ -21,7 +21,7 @@ export function fitStage() {
 
 // ---------- scenery ----------
 function sceneHtml() {
-  const motes = Array.from({ length: 16 }, (_, i) => {
+  const motes = Array.from({ length: 30 }, (_, i) => {
     const x = 60 + ((i * 173) % 1140), y = 380 + ((i * 97) % 300);
     const size = 3 + (i % 3) * 2, dur = 5 + (i % 5);
     return `<div class="mote" style="left:${x}px;top:${y}px;width:${size}px;height:${size}px;animation-duration:${dur}s;animation-delay:${-i * 0.7}s"></div>`;
@@ -249,10 +249,12 @@ function combatHtml() {
       playable: canPlay(entry), selected: G.selected === i });
   }).join('');
   const selectedCard = G.selected >= 0 ? cardDef(c.hand[G.selected]) : null;
-  const hint = selectedCard
+  const hint = selectedCard && !G.shotMode
     ? `<div class="hintbar">${selectedCard.name}: click an enemy to strike — Esc to cancel</div>` : '';
+  const powerNames = { oil: 'Ever-Burning Lamp', pushDraw: 'Tide Reader',
+    block: 'Barnacle Armor', highDmg: 'Storm Glass +3' };
   const powers = c.powers.length
-    ? `<div class="hintbar" style="bottom:auto;top:76px">Powers in play: ${c.powers.length}</div>` : '';
+    ? `<div class="powers-pill">POWER · ${c.powers.map((p) => powerNames[p] || p).join(' · ')}</div>` : '';
   return `${sceneHtml()}${hudHtml()}<div class="arena ${G.shake ? 'shake' : ''}">
     <div class="fighter" style="left:78px">
       <div class="art">${keeperSvg()}</div>${blockBadge(c.block)}
@@ -274,6 +276,20 @@ function combatHtml() {
   </div>`;
 }
 
+function synergyHint(entry) {
+  const card = cardDef(entry);
+  const deckIds = G.run.deck.map((d) => d.id);
+  const soakedDeck = deckIds.filter((id) =>
+    ['harpoon', 'foghorn', 'mist-veil', 'wave-caller', 'floodgate', 'drown-the-light'].includes(id)).length;
+  if (card.fx.perSoaked && soakedDeck) return `Pairs with your ${soakedDeck} Soaked cards`;
+  if (card.tide === 'high') return 'Hits harder at High tide — push to set it up';
+  if (card.tide === 'push') return 'Moves the tide — feeds every tide card you own';
+  if (card.tide === 'low') return 'Guards best at Low tide, when surges fade';
+  if (card.fx.aoe) return 'Answers swarms and summoners';
+  if (card.type === 'power') return 'Scales for the whole climb';
+  return 'Solid on its own, better in a tide plan';
+}
+
 function rewardHtml() {
   const r = G.run, rw = G.reward;
   const relic = rw.relic ? RELIC_BY_ID[rw.relic] : null;
@@ -283,7 +299,8 @@ function rewardHtml() {
       ? ` and the relic <b style="color:#ffd98a">${relic.name}</b> — ${relic.text}` : ''}.
       Your deck holds ${r.deck.length} cards. Take one card, or climb on without it.</p>
     <div class="choice-row">${rw.cards.map((entry, i) =>
-      cardHtml(entry, { big: true, index: i, action: 'reward-card' })).join('')}</div>
+      `<div class="reward-pick">${cardHtml(entry, { big: true, index: i, action: 'reward-card' })}
+       <div class="synergy-hint">${synergyHint(entry)}</div></div>`).join('')}</div>
     <button class="btn" data-action="reward-skip" style="margin-top:30px">Skip — keep the deck lean</button>
   </div>`;
 }

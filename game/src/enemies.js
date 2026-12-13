@@ -1,4 +1,4 @@
-// Twelve drowned things that haunt the flooded floors, plus the boss.
+// Fifteen drowned things that haunt the flooded floors, plus the boss.
 // Each enemy cycles a fixed intent pattern (attack / defend / buff /
 // debuff / summon) so the player can plan around the telegraphed move.
 // Attacks marked `surge` hit harder while the tide is High — the
@@ -39,6 +39,15 @@ export const ENEMIES = [
   { id: 'hull-horror', name: 'Hull Horror', hp: 78, kind: 'horror', hue: '#c95d4d', tier: 3, elite: true,
     moves: [{ kind: 'attack', dmg: 16 }, { kind: 'summon', summon: 'drowned-gull', label: 'Spills gulls' },
             { kind: 'attack', dmg: 11, hits: 2 }, { kind: 'defend', block: 16 }] },
+  { id: 'brine-hound', name: 'Brine Hound', hp: 30, kind: 'rat', hue: '#5c7a8a', tier: 1,
+    moves: [{ kind: 'attack', dmg: 5, hits: 2 }, { kind: 'attack', dmg: 8, surge: 3 },
+            { kind: 'buff', str: 2, label: 'Shakes off +2' }] },
+  { id: 'candle-witch', name: 'Candle Witch', hp: 38, kind: 'siren', hue: '#e0a458', tier: 2,
+    moves: [{ kind: 'debuff', status: 'barnacled', n: 2, label: 'Waxes you Barnacled' },
+            { kind: 'attack', dmg: 10, surge: 4 }, { kind: 'defend', block: 10 }] },
+  { id: 'tide-colossus', name: 'Tide Colossus', hp: 88, kind: 'horror', hue: '#3d7a8a', tier: 3, elite: true,
+    moves: [{ kind: 'attack', dmg: 15, surge: 6 }, { kind: 'defend', block: 18 },
+            { kind: 'attack', dmg: 10, hits: 2 }, { kind: 'buff', str: 3, label: 'Swells +3' }] },
   { id: 'drowned-keeper', name: 'The Drowned Keeper', hp: 148, kind: 'boss', hue: '#ffd166', tier: 4, boss: true,
     moves: [{ kind: 'attack', dmg: 13, surge: 5 }, { kind: 'debuff', status: 'soaked', n: 3, label: 'Floods you Soaked' },
             { kind: 'attack', dmg: 8, hits: 2 }, { kind: 'defend', block: 18 },
@@ -56,11 +65,11 @@ export function encounterFor(floor, kind, rng) {
   if (kind === 'boss') return ['drowned-keeper'];
   if (kind === 'elite') {
     return floor >= 11 && rng() < 0.5
-      ? [pick(['keeper-shade', 'hull-horror']), 'tide-wraith']
-      : [pick(['keeper-shade', 'hull-horror'])];
+      ? [pick(['keeper-shade', 'hull-horror', 'tide-colossus']), 'tide-wraith']
+      : [pick(['keeper-shade', 'hull-horror', 'tide-colossus'])];
   }
-  const t1 = ['bilge-rat', 'tide-wraith', 'barnacle-crab', 'drowned-gull', 'lamp-moth'];
-  const t2 = ['eel', 'statue', 'fog-siren', 'anchor-ghoul', 'glass-jelly'];
+  const t1 = ['bilge-rat', 'tide-wraith', 'barnacle-crab', 'drowned-gull', 'lamp-moth', 'brine-hound'];
+  const t2 = ['eel', 'statue', 'fog-siren', 'anchor-ghoul', 'glass-jelly', 'candle-witch'];
   if (floor <= 3) return rng() < 0.45 ? [pick(t1), pick(t1)] : [pick(t1)];
   if (floor <= 8) return rng() < 0.55 ? [pick(t1.concat(t2)), pick(t1)] : [pick(t2)];
   return rng() < 0.65 ? [pick(t2), pick(t1)] : [pick(t2)];

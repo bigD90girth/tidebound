@@ -1,4 +1,4 @@
-// Twelve lighthouse artifacts. Each bends one rule of the climb;
+// Sixteen lighthouse artifacts. Each bends one rule of the climb;
 // combat.js and run.js check for them by id at the matching moment.
 
 export const RELICS = [
@@ -26,6 +26,14 @@ export const RELICS = [
     text: 'Shop prices are 25% lower.' },
   { id: 'warm-blanket', name: 'Warm Blanket', icon: 'blanket',
     text: 'Resting heals twice as much.' },
+  { id: 'storm-lantern', name: 'Storm Lantern', icon: 'lantern',
+    text: 'Attacks deal +2 damage at High tide.' },
+  { id: 'anchor-charm', name: 'Anchor Charm', icon: 'anchor',
+    text: 'Start each fight with 8 Block.' },
+  { id: 'tide-pearl', name: 'Tide Pearl', icon: 'lens',
+    text: 'Pushing the tide gains 3 Block.' },
+  { id: 'keepers-tea', name: "Keeper's Tea", icon: 'flask',
+    text: 'Heal 2 HP at the start of each turn.' },
 ];
 
 export const RELIC_BY_ID = Object.fromEntries(RELICS.map((r) => [r.id, r]));

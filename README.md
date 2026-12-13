@@ -26,13 +26,13 @@ because the wraith is about to surge.
 
 ## What's in the climb
 
-- 36 cards across attacks, skills and powers, in three rarities, all
+- 48 cards across attacks, skills and powers, in three rarities, all
   upgradeable at rest floors
-- 12 relics — lighthouse junk that bends the rules, from a tide chart
+- 16 relics — lighthouse junk that bends the rules, from a tide chart
   that draws when you push the gauge to an iron keel that keeps half
   your block
-- 12 enemy types with readable intent patterns (attacks, blocks, buffs,
-  debuffs, summons), two elites, and The Drowned Keeper waiting on
+- 15 enemy types with readable intent patterns (attacks, blocks, buffs,
+  debuffs, summons), three elites, and The Drowned Keeper waiting on
   floor 15, who relights his own lamp halfway through the fight
 - Status effects: Soaked (every hit stings more), Barnacled (your block
   crumbles), Lit (burns them, mends you)

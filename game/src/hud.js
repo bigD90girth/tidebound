@@ -77,7 +77,10 @@ export function hudHtml() {
   if (!r) return '';
   const relics = r.relics.map((id) => {
     const rel = RELIC_BY_ID[id];
-    return `<div class="relic" title="${rel.name} — ${rel.text}">${icon(rel.icon, '#4a2c04', 2.2)}</div>`;
+    const short = rel.name.replace(/^The /, '').split(' ').slice(-1)[0];
+    const label = r.relics.length > 4 ? '' : `<span>${short}</span>`;
+    return `<div class="relic-pill" title="${rel.name} — ${rel.text}">
+      <div class="relic">${icon(rel.icon, '#4a2c04', 2.2)}</div>${label}</div>`;
   }).join('');
   const tide = G.combat ? tideGaugeHtml(G.combat.tide) : '';
   return `<div class="hud">
@@ -88,7 +91,7 @@ export function hudHtml() {
     <div class="spacer"></div>
     ${tide}
     <div class="spacer"></div>
-    ${r.relics.length ? `<div class="relic-label">RELICS</div><div class="relic-row">${relics}</div>` : ''}
+    ${r.relics.length ? `<div class="relic-row">${relics}</div>` : ''}
   </div>`;
 }
 

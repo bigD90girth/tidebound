@@ -33,20 +33,26 @@ function dressRun(r, { hp, gold, relics, extraCards }) {
 function shotCover() {
   const r = seedRun(7);
   dressRun(r, { hp: 62, gold: 132,
-    relics: ['brass-key', 'tide-chart', 'copper-bell', 'prism-lens'],
+    relics: ['brass-key', 'tide-chart', 'storm-lantern', 'prism-lens'],
     extraCards: ['tide-surge', 'harpoon', 'storm-bell', 'ebb-flow', 'riptide', 'mist-veil'] });
   startCombat('fight');
   const c = G.combat;
   c.enemies = [spawnEnemy('tide-wraith', 7, G.rng), spawnEnemy('barnacle-crab', 7, G.rng)];
-  c.enemies[0].hp = 19; c.enemies[0].maxHp = 38; c.enemies[0].soaked = 2; c.enemies[0].moveIdx = 0;
-  c.enemies[1].hp = 31; c.enemies[1].maxHp = 47; c.enemies[1].block = 9; c.enemies[1].moveIdx = 0;
+  c.enemies[0].hp = 14; c.enemies[0].maxHp = 38; c.enemies[0].soaked = 4; c.enemies[0].lit = 2; c.enemies[0].moveIdx = 0;
+  c.enemies[1].hp = 26; c.enemies[1].maxHp = 47; c.enemies[1].block = 9; c.enemies[1].barnacled = 3; c.enemies[1].moveIdx = 0;
   c.tide = 2; // High
-  c.turn = 3; c.oil = 2; c.maxOil = 3; c.block = 12;
-  c.hand = ['tide-surge', 'ebb-blade', 'oilskin', 'push-tide', 'harpoon']
+  c.turn = 3; c.oil = 2; c.maxOil = 3; c.block = 12; c.pLit = 2;
+  c.powers = ['highDmg'];
+  c.hand = ['tide-surge', 'galvanic-arc', 'oilskin', 'push-tide', 'lightning-rod']
     .map((id) => ({ id, up: false }));
   c.drawPile = shuffle(r.deck.slice(0, 18).map((x) => ({ ...x })), G.rng);
   c.discard = r.deck.slice(0, 7).map((x) => ({ ...x }));
-  addFloater('-18', 735, 285, '', true);
+  // Freeze the synergy resolving: Soaked stacks feeding lightning at High tide.
+  G.banner = 'HIGH TIDE SYNERGY';
+  G.selected = 0;
+  addFloater('-24', 715, 255, '', true);
+  addFloater('-11', 1000, 285, '', true);
+  addFloater('SOAKED +4', 688, 322, 'block small', true);
   G.screen = 'combat';
 }
 

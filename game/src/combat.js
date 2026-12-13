@@ -64,6 +64,11 @@ export function beginPlayerTurn(first = false) {
   c.oil = c.maxOil + (first && hasRelic('brass-key') ? 1 : 0);
   const blockPower = c.powers.filter((p) => p === 'block').length;
   if (blockPower) c.block += blockPower * 4;
+  if (first && hasRelic('anchor-charm')) c.block += 8;
+  if (hasRelic('keepers-tea')) {
+    G.run.hp = Math.min(G.run.maxHp, G.run.hp + 2);
+    addFloater('+2', 250, 300, 'heal');
+  }
   drawCards(5 + (first && hasRelic('gull-feather') ? 1 : 0));
   G.banner = first ? '' : `TIDE: ${tideName(c.tide).toUpperCase()}`;
   if (!first) setTimeout(() => { if (G.banner.startsWith('TIDE')) G.banner = ''; }, 1600);
@@ -83,6 +88,7 @@ function pushTide() {
   c.tide = (c.tide + 1) % 4;
   sfx.tide();
   if (hasRelic('tide-chart') || c.powers.includes('pushDraw')) drawCards(1);
+  if (hasRelic('tide-pearl')) c.block += 3;
 }
 
 function damageEnemy(enemy, amount, x, y) {
@@ -145,6 +151,7 @@ export function playCard(handIndex, targetIndex = -1) {
     let dmg = fx.dmg || 0;
     if (high && fx.highDmg) dmg += fx.highDmg;
     if (high && c.powers.includes('highDmg')) dmg += 3;
+    if (high && hasRelic('storm-lantern')) dmg += 2;
     if (!c.firstAttackDone && hasRelic('copper-bell')) { dmg += 6; sfx.bell(); }
     c.firstAttackDone = true;
     const hits = (fx.hits || 1) + (high && fx.highHits ? fx.highHits : 0);
@@ -175,6 +182,8 @@ export function playCard(handIndex, targetIndex = -1) {
   if (fx.oil) c.oil += fx.oil;
   if (fx.draw) drawCards(fx.draw);
   if (low && fx.lowDraw) drawCards(fx.lowDraw);
+  if (high && fx.highDraw) drawCards(fx.highDraw);
+  if (low && fx.lowOil) c.oil += fx.lowOil;
   if (fx.push) pushTide();
 
   if (fx.exhaust || card.type === 'power') c.exhausted.push(entry);
